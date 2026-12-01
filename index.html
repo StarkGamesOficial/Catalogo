@@ -725,6 +725,7 @@ header {
       <div class="type-tags-container" id="type-tags-box">
         <div class="type-tag active" data-type="all" onclick="toggleTypeTag(this, 'all')">Todas</div>
         <div class="type-tag" data-type="Fillers" onclick="toggleTypeTag(this, 'Fillers')">Fillers</div>
+        <div class="type-tag" data-type="trap" onclick="toggleTypeTag(this, 'trap')">Trap</div>
         <div class="type-tag" data-type="800%" onclick="toggleTypeTag(this, '800%')">800%</div>
         <div class="type-tag" data-type="900%" onclick="toggleTypeTag(this, '900%')">900%</div>
         <div class="type-tag" data-type="1000%" onclick="toggleTypeTag(this, '1000%')">1000%</div>
@@ -747,7 +748,6 @@ header {
         <label class="checkbox-item"><input type="checkbox" value="tropa_magica_mana" onchange="applyFilters()"> Tropa Mágica / Mana</label>
         <label class="checkbox-item"><input type="checkbox" value="skin_lider" onchange="applyFilters()"> Skin de Líder</label>
         <label class="checkbox-item"><input type="checkbox" value="skin_exercito" onchange="applyFilters()"> Skin de Exército</label>
-        <label class="checkbox-item"><input type="checkbox" value="trap" onchange="applyFilters()"> Traps</label>
         <label class="checkbox-item"><input type="checkbox" value="muitas_tropas" onchange="applyFilters()"> Muitas Tropas (30M+)</label>
         <label class="checkbox-item"><input type="checkbox" value="restrita_ate_1699" onchange="applyFilters()"> Restrita (K) até 1699</label>
         <label class="checkbox-item"><input type="checkbox" value="restrita_1700_plus" onchange="applyFilters()"> Restrita (K) 1700+</label>
@@ -6275,17 +6275,16 @@ function getFilteredAccounts() {
           if (!hasType) return false;
         }
 
-        if (checkedChamps.length > 0) {
-          const hasChamp = checkedChamps.some(c => {
-            if (c === 'full champ') return accountTypes.includes('full champ');
-            return accountTypes.some(accType => accType.includes(c));
+        // As características secundárias formam um único grupo: basta atender a uma delas.
+        // A conta precisa atender a pelo menos um filtro principal (se houver)
+        // E a pelo menos uma característica secundária (se houver).
+        const selectedSecondary = [...checkedChamps, ...checkedFeatures];
+        if (selectedSecondary.length > 0) {
+          const hasSecondary = selectedSecondary.some(value => {
+            if (value === 'full champ') return accountTypes.includes('full champ');
+            return accountTypes.some(accType => accType.includes(value));
           });
-          if (!hasChamp) return false;
-        }
-
-        if (checkedFeatures.length > 0) {
-          const hasFeature = checkedFeatures.some(f => acc.types.some(accType => accType.toLowerCase().includes(f)));
-          if (!hasFeature) return false;
+          if (!hasSecondary) return false;
         }
 
         return true;
