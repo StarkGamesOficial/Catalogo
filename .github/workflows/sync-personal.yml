@@ -1,0 +1,43 @@
+name: Sincronizar Catálogo Exclusivo
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "index.html"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sincronizar-catalogo-exclusivo
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Sincronizar anúncios
+        run: python .github/scripts/sync-personal.py
+
+      - name: Salvar atualização no GitHub
+        run: |
+          if git diff --quiet -- pessoal/index.html; then
+            echo "Nenhuma alteração necessária."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pessoal/index.html
+          git commit -m "Sincroniza Catálogo Exclusivo automaticamente"
+          git push
