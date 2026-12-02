@@ -7009,20 +7009,77 @@ function getFilteredAccounts() {
     function locNext(){starkLocator.step++;if(starkLocator.step===2&&starkLocator.champs)starkLocator.step=3;renderStarkLocator();}function locBack(n){starkLocator.step=n;renderStarkLocator();}function locShowBudget(){starkLocator.showBudget=true;renderStarkLocator();}function locSkipBudget(){starkLocator.budget=null;starkLocator.showBudget=false;locNext();}
     function locSaveBudget(){const n=Number(document.getElementById('loc-budget').value);starkLocator.budget=n>0?n:null;locNext();}
     function locModel(a){const m=compareParseAccount(a),d=compareDescription(a);return {...m,full:/full\s*champ/i.test(d)||((m.champs?.value||0)>=8&&/full/i.test(d))};}
-    function locMatches(m){const n=starkLocator.needs;if(n.includes('todas'))return true;if(n.includes('lider')&&m.skins.lider.status!=='yes')return false;if(n.includes('full')&&!m.full)return false;if(n.includes('champs')&&!(m.champs?.value>0))return false;if(n.includes('semchamps')&&m.champs?.value>0)return false;if(n.includes('trap')&&!((m.troops||0)>=25&&(m.troops||0)<=35))return false;if(n.includes('tropas')&&(m.troops||0)<25)return false;if(starkLocator.champs==='full'&&!m.full)return false;if(starkLocator.champs==='com'&&!(m.champs?.value>0))return false;if(starkLocator.champs==='sem'&&m.champs?.value>0)return false;if(starkLocator.minimum){const vals=m.ind||[];if(!vals.some(x=>x>=starkLocator.minimum)&&(m.bruto?.value||0)<starkLocator.minimum)return false;}return true;}
-    function locScore(m){let x=0,n=starkLocator.needs;if(n.includes('lider')&&m.skins.lider.status==='yes')x+=10;if(n.includes('full')&&m.full)x+=12;if(n.includes('champs')&&(m.champs?.value||0)>0)x+=5;if(starkLocator.minimum){const max=Math.max(...(m.ind||[0]),m.bruto?.value||0);x+=Math.min(10,max/starkLocator.minimum*5);}return x;}
+    function locMaxInd(m){return Array.isArray(m.ind)?Math.max(0,...m.ind.filter(Number.isFinite)):null;}
+    function locMatches(m,ignoreMinimum=false){
+      const n=starkLocator.needs;
+      if(!n.includes('todas')){
+        if(n.includes('lider')&&m.skins.lider.status!=='yes')return false;
+        if(n.includes('full')&&!m.full)return false;
+        if(n.includes('champs')&&!(m.champs?.value>0))return false;
+        if(n.includes('semchamps')&&m.champs?.value>0)return false;
+        if(n.includes('trap')&&!((m.troops||0)>=25&&(m.troops||0)<=35))return false;
+        if(n.includes('tropas')&&(m.troops||0)<25)return false;
+      }
+      if(starkLocator.champs==='full'&&!m.full)return false;
+      if(starkLocator.champs==='com'&&!(m.champs?.value>0))return false;
+      if(starkLocator.champs==='sem'&&m.champs?.value>0)return false;
+      // Percentual pedido é IND mínimo em pelo menos uma falange. Bônus bruto não substitui IND.
+      if(!ignoreMinimum&&starkLocator.minimum){const max=locMaxInd(m);if(max==null||max<starkLocator.minimum)return false;}
+      return true;
+    }
+    function locScore(m){
+      let x=0,n=starkLocator.needs;
+      if(n.includes('lider')&&m.skins.lider.status==='yes')x+=10;
+      if(n.includes('full')&&m.full)x+=12;
+      if((n.includes('champs')||starkLocator.champs==='com')&&(m.champs?.value||0)>0)x+=5;
+      return x;
+    }
+    function locRank(a,b){
+      const min=starkLocator.minimum;
+      if(min){
+        const da=(locMaxInd(a)??-Infinity)-min, db=(locMaxInd(b)??-Infinity)-min;
+        // Faixas próximas do mínimo vêm primeiro; percentuais muito acima não empurram contas caras para o topo.
+        const band=v=>v<=100?0:v<=250?1:2;
+        const bandDiff=band(da)-band(db);if(bandDiff)return bandDiff;
+      }
+      const featureDiff=locScore(b)-locScore(a);if(featureDiff)return featureDiff;
+      return (Number(a.acc.priceTotal)||Infinity)-(Number(b.acc.priceTotal)||Infinity);
+    }
     function locResults(){starkLocator.step=5;renderStarkLocator();if(typeof trackStarkEvent==='function')trackStarkEvent('localizador_busca','catalogo_pessoal',{event_category:'Localizador'});}
     function locRenderResults(){
-      const max=starkLocator.budget;let arr=accounts.filter(a=>!a.vendida).map(locModel).filter(locMatches);
-      let main=arr.filter(m=>!max||m.acc.priceTotal<=max),extra=arr.filter(m=>max&&starkLocator.payment!=='installments'&&m.acc.priceTotal>max&&m.acc.priceTotal<=max+2000);
-      if(starkLocator.payment==='installments')main=main.filter(m=>Array.isArray(m.acc.paymentOptions)?m.acc.paymentOptions.some(p=>!max||p.total<=max):(!max||m.acc.priceTotal<=max));
-      // Para uma busca por percentual mínimo, não deixar bônus muito acima do pedido
-      // empurrar contas caras para o topo. Priorizar preço e usar a aderência como desempate.
-      const sort=(a,b)=>a.acc.priceTotal-b.acc.priceTotal||locScore(b)-locScore(a);
-      main.sort(sort);extra.sort((a,b)=>locScore(b)-locScore(a)||a.acc.priceTotal-b.acc.priceTotal);
-      const card=(m,e)=>'<article class="locator-result"><h3>'+locEsc(m.acc.ref)+(e?' • possível negociação':'')+'</h3><p class="locator-price">'+locMoney(m.acc.priceTotal)+' à vista</p><p><b>IND:</b> '+(m.ind?'Infantaria '+m.ind[0]+'% • Arqueiros '+m.ind[1]+'% • Cavalaria '+m.ind[2]+'%':m.bruto?'Bônus Bruto '+m.bruto.value+'%':'Não informado')+'</p><p><b>Anúncio:</b> '+locEsc(m.acc.stats||(m.acc.details||[]).slice(0,4).join(' • '))+'</p><div class="locator-result-actions"><a target="_blank" rel="noopener" href="'+locEsc(m.acc.driveUrl||'#')+'">📷 Ver fotos</a><button class="buy" onclick="locSelect(\''+locEsc(m.acc.ref)+'\')">Escolher esta conta</button></div></article>';
+      const max=starkLocator.budget;
+      const all=accounts.filter(a=>!a.vendida).map(locModel).filter(m=>locMatches(m,true));
+      const withinBudget=m=>!max||Number(m.acc.priceTotal)<=max;
+      const overBudget=m=>max&&starkLocator.payment!=='installments'&&Number(m.acc.priceTotal)>max&&Number(m.acc.priceTotal)<=max+2000;
+      let eligible=all.filter(m=>!starkLocator.minimum||((locMaxInd(m)??-Infinity)>=starkLocator.minimum));
+      let main=eligible.filter(m=>withinBudget(m));
+      let extra=eligible.filter(overBudget);
+      if(starkLocator.payment==='installments'){
+        const hasPlan=m=>Array.isArray(m.acc.paymentOptions)?m.acc.paymentOptions.some(p=>!max||p.total<=max):withinBudget(m);
+        main=main.filter(hasPlan);extra=[];
+      }
+      main.sort(locRank);extra.sort(locRank);
+      // Alternativas próximas abaixo do mínimo: sempre em seção separada e identificadas como abaixo do pedido.
+      let alternatives=[];
+      if(starkLocator.minimum){
+        alternatives=all.filter(m=>{const v=locMaxInd(m);return v!=null&&v<starkLocator.minimum&&withinBudget(m);});
+        alternatives.sort((a,b)=>{
+          const gapA=starkLocator.minimum-locMaxInd(a),gapB=starkLocator.minimum-locMaxInd(b);
+          return gapA-gapB||(Number(a.acc.priceTotal)||Infinity)-(Number(b.acc.priceTotal)||Infinity);
+        });
+        if(starkLocator.payment==='installments')alternatives=alternatives.filter(m=>Array.isArray(m.acc.paymentOptions)?m.acc.paymentOptions.some(p=>!max||p.total<=max):withinBudget(m));
+      }
+      const card=(m,e,below=false)=>{
+        const vals=Array.isArray(m.ind)?m.ind.map(v=>Number.isFinite(v)?v+'%':'—'):null;
+        const indLine=vals?'Infantaria '+vals[0]+' • Arqueiros '+vals[1]+' • Cavalaria '+vals[2]:(m.bruto?'Bônus Bruto '+m.bruto.value+'%':'IND não informado');
+        return '<article class="locator-result"><h3>'+locEsc(m.acc.ref)+(e?' • possível negociação':'')+(below?' • abaixo do mínimo solicitado':'')+'</h3><p class="locator-price">Preço anunciado: '+locMoney(m.acc.priceTotal)+'</p><p><b>IND:</b> '+indLine+'</p><p><b>Anúncio:</b> '+locEsc(m.acc.stats||(m.acc.details||[]).slice(0,4).join(' • '))+'</p><div class="locator-result-actions"><a target="_blank" rel="noopener" href="'+locEsc(m.acc.driveUrl||'#')+'">📷 Ver fotos</a><button class="buy" onclick="locSelect(\''+locEsc(m.acc.ref)+'\')">Escolher esta conta</button></div></article>';
+      };
       const title=starkLocator.minimum?'Contas com '+starkLocator.minimum+'%+ em pelo menos uma falange':'Opções que combinam com sua busca';
-      document.getElementById('locator-content').innerHTML='<p class="locator-question">'+title+'</p><p class="locator-help">'+main.length+' opção(ões) dentro da faixa informada. Contas abaixo do mínimo não são apresentadas como se atendessem ao percentual pedido.</p><div class="locator-results">'+(main.slice(0,5).map(m=>card(m,false)).join('')||'<p>Não encontrei opções com todos esses critérios nessa faixa. Podemos ajustar a busca.</p>')+'</div>'+(extra.length?'<p class="locator-note">⭐ Até R$ 2.000 acima do orçamento — possíveis opções para consultar o vendedor:</p><div class="locator-results">'+extra.slice(0,3).map(m=>card(m,true)).join('')+'</div>':'')+'<div class="locator-actions"><button class="locator-secondary" onclick="locBack(4)">← Ajustar busca</button><button class="locator-secondary" onclick="openStarkLocator()">Nova busca</button></div>';
+      let html='<p class="locator-question">'+title+'</p><p class="locator-help">'+main.length+' opção(ões) atendem ao percentual solicitado e aos demais critérios. Primeiro destacamos contas próximas do mínimo, equilibrando diferenciais e preço. Percentuais maiores também aparecem, mas não são automaticamente priorizados por serem maiores.</p><div class="locator-results">'+(main.slice(0,5).map(m=>card(m,false)).join('')||'<p>Não encontrei opções que atendam a todos esses critérios nessa faixa. Podemos ajustar a busca.</p>')+'</div>';
+      if(extra.length)html+='<p class="locator-note">⭐ Opções que atendem ao pedido, até R$ 2.000 acima do limite informado — possíveis negociações:</p><div class="locator-results">'+extra.slice(0,3).map(m=>card(m,true)).join('')+'</div>';
+      if(alternatives.length)html+='<p class="locator-note">💡 Alternativas mais econômicas: estas contas ficam abaixo de '+starkLocator.minimum+'% no maior IND, mas podem valer a pena pelo preço. Não atendem ao mínimo solicitado.</p><div class="locator-results">'+alternatives.slice(0,3).map(m=>card(m,false,true)).join('')+'</div>';
+      html+='<div class="locator-actions"><button class="locator-secondary" onclick="locBack(4)">← Ajustar busca</button><button class="locator-secondary" onclick="openStarkLocator()">Nova busca</button></div>';
+      document.getElementById('locator-content').innerHTML=html;
     }
     function locSelect(ref){starkLocator.selected=accounts.find(a=>a.ref===ref&&!a.vendida);if(starkLocator.selected){starkLocator.step=6;renderStarkLocator();}}
     function locRenderSelected(){const a=starkLocator.selected;document.getElementById('locator-content').innerHTML='<p class="locator-question">Boa escolha! 🦁 '+locEsc(a.ref)+'</p><p class="locator-help">O que gostaria de fazer agora?</p><div class="locator-options">'+locBtn('📷 Ver fotos',"window.open('"+locEsc(a.driveUrl||'#')+"','_blank')")+locBtn('💬 Conhecer condições / falar com vendedor',"openVendorModal('"+locEsc(a.ref)+"')")+locBtn('↩ Voltar às opções','locBack(5)')+'</div><p class="locator-note">O vendedor confirma condições, descontos e propostas. O Localizador não aprova negociações automaticamente.</p>';}
