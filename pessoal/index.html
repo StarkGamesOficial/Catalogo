@@ -6969,10 +6969,10 @@ function getFilteredAccounts() {
     document.addEventListener('keydown', event => { if(event.key === 'Escape') closeCompare(); });
   
     // ===== LOCALIZADOR INTELIGENTE — piloto pessoal =====
-    const starkLocator={step:0,needs:[],minimum:null,champs:'',budget:null,showBudget:false,payment:'',selected:null};
+    const starkLocator={step:0,needs:[],minimum:null,champs:'',heroHint:false,budget:null,showBudget:false,payment:'',selected:null};
     const locEsc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const locMoney=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
-    function openStarkLocator(){Object.assign(starkLocator,{step:0,needs:[],minimum:null,champs:'',budget:null,showBudget:false,payment:'',selected:null});document.getElementById('locator-overlay').classList.add('visible');renderStarkLocator();}
+    function openStarkLocator(){Object.assign(starkLocator,{step:0,needs:[],minimum:null,champs:'',heroHint:false,budget:null,showBudget:false,payment:'',selected:null});document.getElementById('locator-overlay').classList.add('visible');renderStarkLocator();}
     function closeStarkLocator(){document.getElementById('locator-overlay').classList.remove('visible');}
     function locBtn(label,action,active){return '<button class="locator-choice'+(active?' active':'')+'" onclick="'+action+'">'+label+'</button>';}
     function renderStarkLocator(){
@@ -6993,19 +6993,20 @@ function getFilteredAccounts() {
       if(/full\s*champ/.test(q))starkLocator.needs.push('full');
       if(/\btrap\b/.test(q))starkLocator.needs.push('trap');
       if(/muitas tropas|bastante tropas|tropas altas/.test(q))starkLocator.needs.push('tropas');
-      // Se o cliente mencionar Champs/campeões/heróis, entender como preferência por conta COM Champs.
-      // "Full Champ" é uma exigência mais específica; não confundir com apenas ter Champs.
-      if(/\\bsem\\s+(?:os?\\s+)?(?:champs?|campe(?:ões|oes)|her[oó]is)\\b/i.test(q)){
+      // Champs/campeões indicam que a conta deve ter Champs. Heróis é uma informação separada e opcional.
+      if(/\bsem\s+(?:os?\s+)?(?:champs?|campe(?:ões|oes))\b/i.test(q)){
         starkLocator.champs='sem';
-      } else if(/\\b(?:champs?|campe(?:ões|oes)|campe[aã]o|her[oó]is)\\b/i.test(q)){
+      } else if(/\b(?:champs?|campe(?:ões|oes)|campe[aã]o)\b/i.test(q)){
         starkLocator.champs='com';
       } else {
         starkLocator.champs='';
       }
-      if(/\\bfull\\s*champ\\b/i.test(q)){
+      if(/\bfull\s*champ\b/i.test(q)){
         starkLocator.needs.push('full');
         starkLocator.champs='full';
       }
+      // Menção a heróis não vira filtro obrigatório nem opção de escolha; apenas prioriza anúncios que os mencionem.
+      starkLocator.heroHint=/\bher[oó]is\b/i.test(q);
       const budget=q.match(/(?:ate|até|orcamento|orçamento|no maximo|no máximo)\s*r?\$?\s*(\d+(?:[.,]\d+)?\s*(?:mil|k)?)/);
       if(budget){let raw=budget[1].replace(',','.').replace(/\s/g,'');let n=parseFloat(raw);if(/mil|k/.test(raw))n*=1000;starkLocator.budget=n;}
       // Se percentual e preferência por Champs já foram informados no texto, pula as etapas correspondentes.
@@ -7041,6 +7042,7 @@ function getFilteredAccounts() {
       if(n.includes('lider')&&m.skins.lider.status==='yes')x+=10;
       if(n.includes('full')&&m.full)x+=12;
       if((n.includes('champs')||starkLocator.champs==='com')&&(m.champs?.value||0)>0)x+=5;
+      if(starkLocator.heroHint&&/her[oó]is/i.test(compareDescription(m.acc)))x+=3;
       return x;
     }
     function locRank(a,b){
