@@ -6993,12 +6993,15 @@ function getFilteredAccounts() {
       if(/full\s*champ/.test(q))starkLocator.needs.push('full');
       if(/\btrap\b/.test(q))starkLocator.needs.push('trap');
       if(/muitas tropas|bastante tropas|tropas altas/.test(q))starkLocator.needs.push('tropas');
-      if(/sem champs|sem champ/.test(q))starkLocator.champs='sem';
-      else if(/com champs|com champ|alguns champs/.test(q))starkLocator.champs='com';
-      else if(/tanto faz champs|qualquer quantidade de champs/.test(q))starkLocator.champs='';
+      // Reconhece diferentes formas de o cliente mencionar Champs/campeões.
+      if(/\\bsem\\s+(?:os?\\s+)?(?:champs?|campe(?:ões|oes)|her[oó]is)\\b/.test(q))starkLocator.champs='sem';
+      else if(/\\b(?:com|alguns?|pelo menos|quero)\\s+(?:os?\\s+)?(?:champs?|campe(?:ões|oes)|campe[aã]o|her[oó]is)\\b/.test(q) || /\\b(?:champs?|campe(?:ões|oes)|campe[aã]o|her[oó]is)\\b/.test(q))starkLocator.champs='com';
+      else if(/tanto faz.{0,20}(?:champs?|campe(?:ões|oes)|her[oó]is)|qualquer quantidade.{0,20}(?:champs?|campe(?:ões|oes)|her[oó]is)/.test(q))starkLocator.champs='';
       const budget=q.match(/(?:ate|até|orcamento|orçamento|no maximo|no máximo)\s*r?\$?\s*(\d+(?:[.,]\d+)?\s*(?:mil|k)?)/);
       if(budget){let raw=budget[1].replace(',','.').replace(/\s/g,'');let n=parseFloat(raw);if(/mil|k/.test(raw))n*=1000;starkLocator.budget=n;}
-      starkLocator.step=starkLocator.minimum?2:1;if(starkLocator.champs)starkLocator.step=3;renderStarkLocator();
+      // Se percentual e preferência por Champs já foram informados no texto, pula as etapas correspondentes.
+      starkLocator.step=starkLocator.minimum?(starkLocator.champs?3:2):1;
+      renderStarkLocator();
     }
     function locNeed(v){if(v==='todas'){starkLocator.needs=['todas'];}else{starkLocator.needs=starkLocator.needs.filter(x=>x!=='todas');const i=starkLocator.needs.indexOf(v);if(i<0)starkLocator.needs.push(v);else starkLocator.needs.splice(i,1);}if(v==='champs')starkLocator.champs=starkLocator.needs.includes('champs')?'com':'';if(v==='semchamps')starkLocator.champs=starkLocator.needs.includes('semchamps')?'sem':'';if(v==='full'&&starkLocator.needs.includes('full'))starkLocator.champs='full';renderStarkLocator();}
     function locAll(){starkLocator.needs=['todas'];locNext();}
