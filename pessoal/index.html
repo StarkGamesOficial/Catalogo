@@ -6993,10 +6993,19 @@ function getFilteredAccounts() {
       if(/full\s*champ/.test(q))starkLocator.needs.push('full');
       if(/\btrap\b/.test(q))starkLocator.needs.push('trap');
       if(/muitas tropas|bastante tropas|tropas altas/.test(q))starkLocator.needs.push('tropas');
-      // Reconhece diferentes formas de o cliente mencionar Champs/campeões.
-      if(/\\bsem\\s+(?:os?\\s+)?(?:champs?|campe(?:ões|oes)|her[oó]is)\\b/.test(q))starkLocator.champs='sem';
-      else if(/\\b(?:com|alguns?|pelo menos|quero)\\s+(?:os?\\s+)?(?:champs?|campe(?:ões|oes)|campe[aã]o|her[oó]is)\\b/.test(q) || /\\b(?:champs?|campe(?:ões|oes)|campe[aã]o|her[oó]is)\\b/.test(q))starkLocator.champs='com';
-      else if(/tanto faz.{0,20}(?:champs?|campe(?:ões|oes)|her[oó]is)|qualquer quantidade.{0,20}(?:champs?|campe(?:ões|oes)|her[oó]is)/.test(q))starkLocator.champs='';
+      // Se o cliente mencionar Champs/campeões/heróis, entender como preferência por conta COM Champs.
+      // "Full Champ" é uma exigência mais específica; não confundir com apenas ter Champs.
+      if(/\\bsem\\s+(?:os?\\s+)?(?:champs?|campe(?:ões|oes)|her[oó]is)\\b/i.test(q)){
+        starkLocator.champs='sem';
+      } else if(/\\b(?:champs?|campe(?:ões|oes)|campe[aã]o|her[oó]is)\\b/i.test(q)){
+        starkLocator.champs='com';
+      } else {
+        starkLocator.champs='';
+      }
+      if(/\\bfull\\s*champ\\b/i.test(q)){
+        starkLocator.needs.push('full');
+        starkLocator.champs='full';
+      }
       const budget=q.match(/(?:ate|até|orcamento|orçamento|no maximo|no máximo)\s*r?\$?\s*(\d+(?:[.,]\d+)?\s*(?:mil|k)?)/);
       if(budget){let raw=budget[1].replace(',','.').replace(/\s/g,'');let n=parseFloat(raw);if(/mil|k/.test(raw))n*=1000;starkLocator.budget=n;}
       // Se percentual e preferência por Champs já foram informados no texto, pula as etapas correspondentes.
