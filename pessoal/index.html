@@ -6988,16 +6988,16 @@ function getFilteredAccounts() {
       const field=document.getElementById('loc-free-text'),q=(field?.value||'').trim().toLowerCase();
       if(!q){field?.focus();return;}
       starkLocator.freeText=q;
-      const pct=q.match(/(\\d{3,4})\\s*%?/);if(pct)starkLocator.minimum=Number(pct[1]);
+      const pct=q.match(/(\d{3,4})\s*%?/);if(pct)starkLocator.minimum=Number(pct[1]);
       if(/skin.{0,12}lider|skin.{0,12}líder|líder/.test(q))starkLocator.needs.push('lider');
-      if(/full\\s*champ/.test(q))starkLocator.needs.push('full');
-      if(/\\btrap\\b/.test(q))starkLocator.needs.push('trap');
+      if(/full\s*champ/.test(q))starkLocator.needs.push('full');
+      if(/\btrap\b/.test(q))starkLocator.needs.push('trap');
       if(/muitas tropas|bastante tropas|tropas altas/.test(q))starkLocator.needs.push('tropas');
       if(/sem champs|sem champ/.test(q))starkLocator.champs='sem';
       else if(/com champs|com champ|alguns champs/.test(q))starkLocator.champs='com';
       else if(/tanto faz champs|qualquer quantidade de champs/.test(q))starkLocator.champs='';
-      const budget=q.match(/(?:ate|até|orcamento|orçamento|no maximo|no máximo)\\s*r?\\$?\\s*(\\d+(?:[.,]\\d+)?\\s*(?:mil|k)?)/);
-      if(budget){let raw=budget[1].replace(',','.').replace(/\\s/g,'');let n=parseFloat(raw);if(/mil|k/.test(raw))n*=1000;starkLocator.budget=n;}
+      const budget=q.match(/(?:ate|até|orcamento|orçamento|no maximo|no máximo)\s*r?\$?\s*(\d+(?:[.,]\d+)?\s*(?:mil|k)?)/);
+      if(budget){let raw=budget[1].replace(',','.').replace(/\s/g,'');let n=parseFloat(raw);if(/mil|k/.test(raw))n*=1000;starkLocator.budget=n;}
       starkLocator.step=starkLocator.minimum?2:1;renderStarkLocator();
     }
     function locNeed(v){if(v==='todas'){starkLocator.needs=['todas'];}else{starkLocator.needs=starkLocator.needs.filter(x=>x!=='todas');const i=starkLocator.needs.indexOf(v);if(i<0)starkLocator.needs.push(v);else starkLocator.needs.splice(i,1);}renderStarkLocator();}
