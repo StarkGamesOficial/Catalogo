@@ -7640,7 +7640,7 @@ function getFilteredAccounts() {
 
     // Compartilhamento com capa: aproveita a mesma tecnologia validada no celular para qualquer conta.
     // O arquivo de imagem sempre vem da capa já cadastrada na própria conta.
-    const STARK_SHARE_ROOT_URL = 'https://starkgamesoficial.github.io/Catalogo/';
+    const STARK_SHARE_ROOT_URL = 'https://starkgamesoficial.github.io/Catalogo/pessoal/';
     const starkShareFiles = new Map();
     const starkSharePending = new Map();
     const STARK_SHARE_CACHE_LIMIT = 8;
@@ -7648,7 +7648,7 @@ function getFilteredAccounts() {
     const starkShareMoney = amount => 'R$ ' + Number(amount).toLocaleString('pt-BR');
 
     function starkShareUrl(acc) {
-      // Each account link opens its card in the OFFICIAL catalog; no separate share pages needed.
+      // Each account link opens the matching card inside the PERSONAL catalog.
       return STARK_SHARE_ROOT_URL + '#' + encodeURIComponent(acc.ref.replace(/\s+/g, '-'));
     }
 
