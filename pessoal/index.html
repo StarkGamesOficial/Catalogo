@@ -832,7 +832,7 @@ header {
     "oldPrice": 0,
     "dataPromo": "",
     "dataCadastro": "2026-12-05",
-    "types": ["1500%","4 champ+","skin_lider","tropa_magica_mana"],
+    "types": ["1500%","4 champ+","skin_lider","tropa_magica_mana","1500%+"],
     "vendida": false,
     "dataVendida": "",
     "details": [
@@ -855,7 +855,7 @@ header {
     "oldPrice": 0,
     "dataPromo": "",
     "dataCadastro": "2026-12-05",
-    "types": ["1500%","4 champ+","skin_lider"],
+    "types": ["1500%","4 champ+","skin_lider","1500%+"],
     "vendida": false,
     "dataVendida": "",
     "details": [
@@ -1523,7 +1523,7 @@ header {
     "oldPrice": 100000,
     "dataPromo": "2026-12-05",
     "dataCadastro": "2026-11-04",
-    "types": ["1500%","4 champ+","tropa_magica_mana","skin_lider"],
+    "types": ["1500%","4 champ+","tropa_magica_mana","skin_lider","1500%+"],
     "vendida": false,
     "dataVendida": "",
     "details": [
@@ -1545,7 +1545,7 @@ header {
     "oldPrice": 0,
     "dataPromo": "",
     "dataCadastro": "2026-11-04",
-    "types": ["4 champ+","tropa_magica_mana","restrita_ate_1699","1600%","skin_lider"],
+    "types": ["4 champ+","tropa_magica_mana","restrita_ate_1699","1600%","skin_lider","1500%+"],
     "vendida": false,
     "dataVendida": "",
     "details": [
@@ -1730,7 +1730,7 @@ header {
     "oldPrice": 0,
     "dataPromo": "",
     "dataCadastro": "2026-10-28",
-    "types": ["1500%","full champ","4 champ+","skin_lider"],
+    "types": ["1500%","full champ","4 champ+","skin_lider","1500%+"],
     "vendida": false,
     "dataVendida": "",
     "details": [
@@ -2953,11 +2953,7 @@ header {
     "priceEntry": 250,
     "oldPrice": 0,
     "dataPromo": "",
-    "types": [
-      "900%",
-      "restrita_ate_1699",
-      "1 champ"
-    ],
+    "types": ["800%","restrita_ate_1699","1 champ"],
     "vendida": true,
     "dataVendida": "2026-12-11",
     "details": [
@@ -3776,13 +3772,7 @@ header {
     "priceEntry": 2000,
     "oldPrice": 0,
     "dataPromo": "",
-    "types": [
-      "1200%",
-      "full champ",
-      "4 champ+",
-      "skin_exercito",
-      "tropa_magica_mana"
-    ],
+    "types": ["1300%","full champ","4 champ+","skin_exercito","tropa_magica_mana"],
     "vendida": true,
     "dataVendida": "2026-11-04",
     "details": [
@@ -3803,7 +3793,7 @@ header {
     "priceEntry": 12000,
     "oldPrice": 0,
     "dataPromo": "",
-    "types": ["1500%","full champ","4 champ+","skin_lider","skin_exercito","tropa_magica_mana"],
+    "types": ["1500%","full champ","4 champ+","skin_lider","skin_exercito","tropa_magica_mana","1500%+"],
     "vendida": true,
     "dataVendida": "2026-10-10",
     "details": [
@@ -3852,7 +3842,7 @@ header {
     "priceEntry": 6000,
     "oldPrice": 0,
     "dataPromo": "",
-    "types": ["1500%","full champ","4 champ+","skin_lider","skin_exercito","tropa_magica_mana"],
+    "types": ["1500%","full champ","4 champ+","skin_lider","skin_exercito","tropa_magica_mana","1500%+"],
     "vendida": true,
     "dataVendida": "2026-12-11",
     "details": [
@@ -4859,7 +4849,7 @@ header {
       "priceEntry": 7000,
       "oldPrice": 0,
       "dataPromo": "",
-      "types": ["1500%","4 champ+","restrita_ate_1699","skin_lider","tropa_magica_mana"],
+      "types": ["1500%","4 champ+","restrita_ate_1699","skin_lider","tropa_magica_mana","1500%+"],
       "vendida": true,
       "dataVendida": "2026-10-10",
       "details": [
@@ -5354,7 +5344,7 @@ header {
     "priceEntry": 250,
     "oldPrice": 0,
     "dataPromo": "",
-    "types": ["700%","900%"],
+    "types": ["900%"],
     "vendida": false,
     "dataVendida": "",
     "details": [
@@ -6733,10 +6723,7 @@ header {
     "oldPrice": 0,
     "dataPromo": "",
     "dataCadastro": "2026-11-24",
-    "types": [
-      "800%",
-      "tropa_magica_mana"
-    ],
+    "types": ["900%","tropa_magica_mana"],
     "vendida": true,
     "dataVendida": "2026-11-24",
     "details": [
@@ -6973,11 +6960,7 @@ header {
     "oldPrice": 0,
     "dataPromo": "",
     "dataCadastro": "2026-12-11",
-    "types": [
-      "1000%",
-      "3 champ",
-      "restrita_ate_1699"
-    ],
+    "types": ["1100%","3 champ","restrita_ate_1699"],
     "vendida": false,
     "dataVendida": "",
     "details": [
@@ -8041,8 +8024,8 @@ function syncCatalogSearch(value) {
     }
 function getAccountIndValues(acc) {
       const text = [acc.stats || '', ...(Array.isArray(acc.details) ? acc.details : [])].join(' ');
-      const match = text.match(/\bIND(?:IVIDUAL)?\s*(?:\([^)]*\))?\s*[:=-]?\s*(\d{3,4})\s*%?\s*(?:[/|]\s*(\d{3,4})\s*%?\s*(?:[/|]\s*(\d{3,4})\s*%?)?)?/i);
-      return match ? match.slice(1).filter(Boolean).map(Number) : [];
+      const matches = [...text.matchAll(/\bIND(?:IVIDUAL)?\s*(?:\([^)]*\))?\s*[:=-]?\s*(\d{3,4})\s*%?\s*(?:[/|]\s*(\d{3,4})\s*%?\s*(?:[/|]\s*(\d{3,4})\s*%?)?)?/gi)];
+      return matches.flatMap(match => match.slice(1).filter(Boolean).map(Number));
     }
     function getAccountPercentageType(acc) {
       const values = getAccountIndValues(acc);
