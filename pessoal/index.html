@@ -8049,8 +8049,23 @@ function getAccountIndValues(acc) {
       if (!values.length) return null;
       const highest = Math.max(...values);
       if (highest < 800) return null;
+      if (highest >= 1500) return '1500%+';
       return (Math.floor(highest / 100) * 100) + '%';
     }
+    function updatePercentageFilterVisibility() {
+      const active = accounts.filter(acc => !acc.vendida || !isOlderThanTwoWeeks(acc.dataVendida));
+      document.querySelectorAll('#type-tags-box .type-tag').forEach(tag => {
+        const type = String(tag.dataset.type || '');
+        if (!/^(?:800|900|1[0-4]00)%$/.test(type) && type !== '1500%+') return;
+        const hasAccounts = active.some(acc => {
+          const parsed = getAccountPercentageType(acc);
+          if (parsed) return parsed === type;
+          return (Array.isArray(acc.types) ? acc.types : []).map(v => String(v).toLowerCase()).includes(type.toLowerCase());
+        });
+        tag.hidden = !hasAccounts;
+      });
+    }
+
     function getFilteredAccounts() {
       const minPrice = parseFloat(document.getElementById('price-min').value) || 0;
       const maxPrice = parseFloat(document.getElementById('price-max').value) || Infinity;
@@ -8066,7 +8081,7 @@ function getAccountIndValues(acc) {
         const percentageType = getAccountPercentageType(acc);
         if (!selectedTypes.includes('all')) {
           const chosen = selectedTypes.map(t => t.toLowerCase()).filter(t => t !== 'all');
-          const isPercent = t => /^(?:800|900|1[0-9]00)%$/.test(t);
+          const isPercent = t => /^(?:800|900|1[0-4]00)%$/.test(t) || t === '1500%+';
           const chosenPercent = chosen.filter(isPercent);
           const choseTrap = chosen.includes('trap');
           const hasPercent = chosenPercent.some(t => percentageType ? percentageType === t : accountTypes.includes(t));
@@ -8517,7 +8532,8 @@ function getAccountIndValues(acc) {
     window.addEventListener('DOMContentLoaded', () => {
       updateFeaturedRefs();
       updatePromoRefs();
-      applyFilters();
+      updatePercentageFilterVisibility();
+    applyFilters();
       renderFeatured();
       renderPromoCarrossel();
       if (promoRefs.length === 0) {
