@@ -731,6 +731,7 @@ header {
       <div class="type-tags-container" id="type-tags-box">
         <div class="type-tag active" data-type="all" onclick="toggleTypeTag(this, 'all')">Todas</div>
         <div class="type-tag" data-type="Fillers" onclick="toggleTypeTag(this, 'Fillers')">Fillers</div>
+        <div class="type-tag" data-type="trap" onclick="toggleTypeTag(this, 'trap')">Trap</div>
         <div class="type-tag" data-type="800%" onclick="toggleTypeTag(this, '800%')">800%</div>
         <div class="type-tag" data-type="900%" onclick="toggleTypeTag(this, '900%')">900%</div>
         <div class="type-tag" data-type="1000%" onclick="toggleTypeTag(this, '1000%')">1000%</div>
@@ -738,7 +739,11 @@ header {
         <div class="type-tag" data-type="1200%" onclick="toggleTypeTag(this, '1200%')">1200%</div>
         <div class="type-tag" data-type="1300%" onclick="toggleTypeTag(this, '1300%')">1300%</div>
         <div class="type-tag" data-type="1400%" onclick="toggleTypeTag(this, '1400%')">1400%</div>
-        <div class="type-tag" data-type="1500%+" onclick="toggleTypeTag(this, '1500%+')">1500%+</div>
+        <div class="type-tag" data-type="1500%" onclick="toggleTypeTag(this, '1500%')">1500%</div>
+        <div class="type-tag" data-type="1600%" onclick="toggleTypeTag(this, '1600%')">1600%</div>
+        <div class="type-tag" data-type="1700%" onclick="toggleTypeTag(this, '1700%')">1700%</div>
+        <div class="type-tag" data-type="1800%" onclick="toggleTypeTag(this, '1800%')">1800%</div>
+        <div class="type-tag" data-type="1900%" onclick="toggleTypeTag(this, '1900%')">1900%</div>
       </div>
       <div class="filter-section-header"><div class="filter-section-title">Quantidade de Champs</div></div>
       <div class="checkbox-grid" id="champs-checkboxes">
@@ -753,7 +758,8 @@ header {
         <label class="checkbox-item"><input type="checkbox" value="tropa_magica_mana" onchange="applyFilters()"> Tropa Mágica / Mana</label>
         <label class="checkbox-item"><input type="checkbox" value="skin_lider" onchange="applyFilters()"> Skin de Líder</label>
         <label class="checkbox-item"><input type="checkbox" value="skin_exercito" onchange="applyFilters()"> Skin de Exército</label>
-        <label class="checkbox-item"><input type="checkbox" value="trap" onchange="applyFilters()"> Traps</label>
+        <label class="checkbox-item"><input type="checkbox" value="muitas_tropas" onchange="applyFilters()"> Muitas Tropas (40M+)</label>
+        
         <label class="checkbox-item"><input type="checkbox" value="restrita_ate_1699" onchange="applyFilters()"> Restrita (K) até 1699</label>
         <label class="checkbox-item"><input type="checkbox" value="restrita_1700_plus" onchange="applyFilters()"> Restrita (K) 1700+</label>
         <label class="checkbox-item"><input type="checkbox" value="low quest" onchange="applyFilters()"> Low Quest</label>
@@ -826,12 +832,7 @@ header {
     "oldPrice": 0,
     "dataPromo": "",
     "dataCadastro": "2026-12-05",
-    "types": [
-      "1500%+",
-      "4 champ+",
-      "skin_lider",
-      "tropa_magica_mana"
-    ],
+    "types": ["1500%","4 champ+","skin_lider","tropa_magica_mana"],
     "vendida": false,
     "dataVendida": "",
     "details": [
@@ -854,11 +855,7 @@ header {
     "oldPrice": 0,
     "dataPromo": "",
     "dataCadastro": "2026-12-05",
-    "types": [
-      "1500%+",
-      "4 champ+",
-      "skin_lider"
-    ],
+    "types": ["1500%","4 champ+","skin_lider"],
     "vendida": false,
     "dataVendida": "",
     "details": [
@@ -906,10 +903,7 @@ header {
     "oldPrice": 0,
     "dataPromo": "",
     "dataCadastro": "2026-12-05",
-    "types": [
-      "1300%",
-      "4 champ+"
-    ],
+    "types": ["1300%","4 champ+","full champ"],
     "vendida": false,
     "dataVendida": "",
     "details": [
@@ -1529,12 +1523,7 @@ header {
     "oldPrice": 100000,
     "dataPromo": "2026-12-05",
     "dataCadastro": "2026-11-04",
-    "types": [
-      "1500%+",
-      "4 champ+",
-      "tropa_magica_mana",
-      "skin_lider"
-    ],
+    "types": ["1500%","4 champ+","tropa_magica_mana","skin_lider"],
     "vendida": false,
     "dataVendida": "",
     "details": [
@@ -1556,12 +1545,7 @@ header {
     "oldPrice": 0,
     "dataPromo": "",
     "dataCadastro": "2026-11-04",
-    "types": [
-      "1400%",
-      "4 champ+",
-      "tropa_magica_mana",
-      "restrita_ate_1699"
-    ],
+    "types": ["4 champ+","tropa_magica_mana","restrita_ate_1699","1600%","skin_lider"],
     "vendida": false,
     "dataVendida": "",
     "details": [
@@ -1746,12 +1730,7 @@ header {
     "oldPrice": 0,
     "dataPromo": "",
     "dataCadastro": "2026-10-28",
-    "types": [
-      "1500%+",
-      "full champ",
-      "4 champ+",
-      "skin_lider"
-    ],
+    "types": ["1500%","full champ","4 champ+","skin_lider"],
     "vendida": false,
     "dataVendida": "",
     "details": [
@@ -1897,13 +1876,7 @@ header {
     "oldPrice": 0,
     "dataPromo": "",
     "dataCadastro": "2026-10-24",
-    "types": [
-      "1200%",
-      "4 champ+",
-      "skin_lider",
-      "skin_exercito",
-      "tropa_magica_mana"
-    ],
+    "types": ["4 champ+","skin_lider","skin_exercito","tropa_magica_mana","1300%"],
     "vendida": false,
     "dataVendida": "",
     "details": [
@@ -1984,10 +1957,7 @@ header {
     "oldPrice": 0,
     "dataPromo": "",
     "dataCadastro": "2026-10-21",
-    "types": [
-      "800%",
-      "muitas_tropas"
-    ],
+    "types": ["800%"],
     "vendida": false,
     "dataVendida": "",
     "details": [
@@ -2067,10 +2037,7 @@ header {
     "priceEntry": 0,
     "oldPrice": 350,
     "dataPromo": "2026-12-05",
-    "types": [
-      "600%",
-      "trap"
-    ],
+    "types": ["600%","trap","muitas_tropas"],
     "vendida": false,
     "dataVendida": "",
     "details": [
@@ -2088,10 +2055,7 @@ header {
     "priceEntry": 350,
     "oldPrice": 0,
     "dataPromo": "",
-    "types": [
-      "900%",
-      "muitas_tropas"
-    ],
+    "types": ["900%"],
     "vendida": false,
     "dataVendida": "",
     "details": [
@@ -2206,11 +2170,7 @@ header {
     "priceEntry": 400,
     "oldPrice": 0,
     "dataPromo": "",
-    "types": [
-      "1000%",
-      "1 champ",
-      "muitas_tropas"
-    ],
+    "types": ["1000%","1 champ"],
     "vendida": false,
     "dataVendida": "",
     "details": [
@@ -2338,13 +2298,7 @@ header {
     "priceEntry": 1000,
     "oldPrice": 0,
     "dataPromo": "",
-    "types": [
-      "1100%",
-      "3 champ",
-      "skin_lider",
-      "skin_exercito",
-      "tropa_magica_mana"
-    ],
+    "types": ["3 champ","skin_lider","skin_exercito","tropa_magica_mana","1200%"],
     "vendida": false,
     "dataVendida": "",
     "details": [
@@ -2543,12 +2497,7 @@ header {
     "priceEntry": 1000,
     "oldPrice": 0,
     "dataPromo": "",
-    "types": [
-      "800%",
-      "tropa_magica_mana",
-      "low quest",
-      "muitas_tropas"
-    ],
+    "types": ["tropa_magica_mana","low quest","muitas_tropas","1000%"],
     "vendida": false,
     "dataVendida": "",
     "details": [
@@ -2674,11 +2623,7 @@ header {
     "priceEntry": 300,
     "oldPrice": 0,
     "dataPromo": "",
-    "types": [
-      "1000%",
-      "1 champ",
-      "muitas_tropas"
-    ],
+    "types": ["1000%","1 champ"],
     "vendida": false,
     "dataVendida": "",
     "details": [
@@ -2696,11 +2641,7 @@ header {
     "priceEntry": 700,
     "oldPrice": 0,
     "dataPromo": "",
-    "types": [
-      "1000%",
-      "2 champ",
-      "muitas_tropas"
-    ],
+    "types": ["1000%","2 champ"],
     "vendida": false,
     "dataVendida": "",
     "details": [
@@ -2860,12 +2801,7 @@ header {
     "priceEntry": 600,
     "oldPrice": 0,
     "dataPromo": "",
-    "types": [
-      "1000%",
-      "skin_lider",
-      "skin_exercito",
-      "muitas_tropas"
-    ],
+    "types": ["1000%","skin_lider","skin_exercito"],
     "vendida": false,
     "dataVendida": "",
     "details": [
@@ -3134,11 +3070,7 @@ header {
     "oldPrice": 0,
     "dataPromo": "",
     "dataCadastro": "2026-11-24",
-    "types": [
-      "800%",
-      "1 champ",
-      "muitas_tropas"
-    ],
+    "types": ["800%","1 champ"],
     "vendida": false,
     "dataVendida": "",
     "details": [
@@ -3871,14 +3803,7 @@ header {
     "priceEntry": 12000,
     "oldPrice": 0,
     "dataPromo": "",
-    "types": [
-      "1500%+",
-      "full champ",
-      "4 champ+",
-      "skin_lider",
-      "skin_exercito",
-      "tropa_magica_mana"
-    ],
+    "types": ["1500%","full champ","4 champ+","skin_lider","skin_exercito","tropa_magica_mana"],
     "vendida": true,
     "dataVendida": "2026-10-10",
     "details": [
@@ -3927,14 +3852,7 @@ header {
     "priceEntry": 6000,
     "oldPrice": 0,
     "dataPromo": "",
-    "types": [
-      "1500%+",
-      "full champ",
-      "4 champ+",
-      "skin_lider",
-      "skin_exercito",
-      "tropa_magica_mana"
-    ],
+    "types": ["1500%","full champ","4 champ+","skin_lider","skin_exercito","tropa_magica_mana"],
     "vendida": true,
     "dataVendida": "2026-12-11",
     "details": [
@@ -4411,9 +4329,7 @@ header {
     "priceEntry": 350,
     "oldPrice": 0,
     "dataPromo": "",
-    "types": [
-      "trap"
-    ],
+    "types": ["trap","muitas_tropas"],
     "vendida": false,
     "dataVendida": "",
     "details": [
@@ -4658,10 +4574,7 @@ header {
     "priceEntry": 400,
     "oldPrice": 0,
     "dataPromo": "",
-    "types": [
-      "900%",
-      "tropa_magica_mana"
-    ],
+    "types": ["tropa_magica_mana","1000%","muitas_tropas"],
     "vendida": false,
     "dataVendida": "",
     "details": [
@@ -4708,10 +4621,7 @@ header {
     "priceEntry": 500,
     "oldPrice": 3000,
     "dataPromo": "2026-11-12",
-    "types": [
-      "1000%",
-      "muitas_tropas"
-    ],
+    "types": ["muitas_tropas","1100%"],
     "vendida": false,
     "dataVendida": "",
     "details": [
@@ -4949,13 +4859,7 @@ header {
       "priceEntry": 7000,
       "oldPrice": 0,
       "dataPromo": "",
-      "types": [
-        "1500%+",
-        "4 champ+",
-        "restrita_ate_1699",
-        "skin_lider",
-        "tropa_magica_mana"
-      ],
+      "types": ["1500%","4 champ+","restrita_ate_1699","skin_lider","tropa_magica_mana"],
       "vendida": true,
       "dataVendida": "2026-10-10",
       "details": [
@@ -5450,9 +5354,7 @@ header {
     "priceEntry": 250,
     "oldPrice": 0,
     "dataPromo": "",
-    "types": [
-      "700%"
-    ],
+    "types": ["700%","900%"],
     "vendida": false,
     "dataVendida": "",
     "details": [
@@ -5628,11 +5530,7 @@ header {
     "oldPrice": 1800,
     "dataPromo": "2026-12-11",
     "dataCadastro": "2026-11-21",
-    "types": [
-      "600%",
-      "1 champ",
-      "restrita_ate_1999"
-    ],
+    "types": ["600%","1 champ","restrita_1700_plus"],
     "vendida": false,
     "dataVendida": "",
     "details": [
@@ -5819,11 +5717,7 @@ header {
     "oldPrice": 0,
     "dataPromo": "",
     "dataCadastro": "2026-11-07",
-    "types": [
-      "900%",
-      "2 champ",
-      "tropa_magica_mana"
-    ],
+    "types": ["900%","2 champ","tropa_magica_mana","restrita_1700_plus"],
     "vendida": false,
     "dataVendida": "",
     "details": [
@@ -6155,11 +6049,7 @@ header {
     "oldPrice": 0,
     "dataPromo": "",
     "dataCadastro": "2026-11-07",
-    "types": [
-      "500%",
-      "Fillers",
-      "restrita_ate_1699"
-    ],
+    "types": ["500%","Fillers","restrita_1700_plus"],
     "vendida": false,
     "dataVendida": "",
     "details": [
@@ -6466,11 +6356,7 @@ header {
     "oldPrice": 0,
     "dataPromo": "",
     "dataCadastro": "2026-11-07",
-    "types": [
-      "500%",
-      "1 champ",
-      "tropa_magica_mana"
-    ],
+    "types": ["500%","1 champ","tropa_magica_mana","trap","muitas_tropas"],
     "vendida": false,
     "dataVendida": "",
     "details": [
@@ -6706,9 +6592,7 @@ header {
     "oldPrice": 0,
     "dataPromo": "",
     "dataCadastro": "2026-11-22",
-    "types": [
-      "1 champ"
-    ],
+    "types": ["1 champ","1000%"],
     "vendida": false,
     "dataVendida": "",
     "details": [
@@ -6731,10 +6615,7 @@ header {
     "oldPrice": 0,
     "dataPromo": "",
     "dataCadastro": "2026-11-18",
-    "types": [
-      "800%",
-      "muitas_tropas"
-    ],
+    "types": ["muitas_tropas","900%"],
     "vendida": false,
     "dataVendida": "",
     "details": [
@@ -6757,12 +6638,7 @@ header {
     "oldPrice": 0,
     "dataPromo": "",
     "dataCadastro": "2026-11-21",
-    "types": [
-      "1200%",
-      "tropa_magica_mana",
-      "skin_lider",
-      "skin_exercito"
-    ],
+    "types": ["tropa_magica_mana","skin_lider","skin_exercito","1400%"],
     "vendida": false,
     "dataVendida": "",
     "details": [
@@ -7414,11 +7290,7 @@ header {
     "oldPrice": 0,
     "dataPromo": "",
     "dataCadastro": "2026-12-14",
-    "types": [
-      "skin_lider",
-      "skin_exercito",
-      "tropa_magica_mana"
-    ],
+    "types": ["skin_lider","skin_exercito","tropa_magica_mana","muitas_tropas"],
     "vendida": false,
     "dataVendida": "",
     "details": [
@@ -7524,13 +7396,7 @@ header {
     "oldPrice": 0,
     "dataPromo": "",
     "dataCadastro": "2026-12-14",
-    "types": [
-      "1300%",
-      "4 champ+",
-      "skin_lider",
-      "skin_exercito",
-      "tropa_magica_mana"
-    ],
+    "types": ["4 champ+","skin_lider","skin_exercito","tropa_magica_mana"],
     "vendida": false,
     "dataVendida": "",
     "details": [
@@ -7554,12 +7420,7 @@ header {
     "oldPrice": 0,
     "dataPromo": "",
     "dataCadastro": "2026-12-14",
-    "types": [
-      "1400%",
-      "4 champ+",
-      "skin_exercito",
-      "tropa_magica_mana"
-    ],
+    "types": ["4 champ+","skin_exercito","tropa_magica_mana"],
     "vendida": false,
     "dataVendida": "",
     "details": [
@@ -7687,12 +7548,7 @@ header {
     "oldPrice": 0,
     "dataPromo": "",
     "dataCadastro": "2026-12-14",
-    "types": [
-      "1500%+",
-      "4 champ+",
-      "skin_lider",
-      "restrita_ate_1699"
-    ],
+    "types": ["1500%","4 champ+","skin_lider","restrita_ate_1699","full champ"],
     "vendida": false,
     "dataVendida": "",
     "details": [
@@ -7796,11 +7652,7 @@ header {
     "oldPrice": 0,
     "dataPromo": "",
     "dataCadastro": "2026-12-14",
-    "types": [
-      "1000%",
-      "1 champ",
-      "restrita_1700_plus"
-    ],
+    "types": ["1000%","1 champ","restrita_1700_plus","muitas_tropas"],
     "vendida": false,
     "dataVendida": "",
     "details": [
@@ -8187,46 +8039,54 @@ function syncCatalogSearch(value) {
     function normalizeSearch(value) {
       return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
     }
-function getFilteredAccounts() {
+function getAccountIndValues(acc) {
+      const text = [acc.stats || '', ...(Array.isArray(acc.details) ? acc.details : [])].join(' ');
+      const match = text.match(/\bIND(?:IVIDUAL)?\s*(?:\([^)]*\))?\s*[:=-]?\s*(\d{3,4})\s*%?\s*(?:[/|]\s*(\d{3,4})\s*%?\s*(?:[/|]\s*(\d{3,4})\s*%?)?)?/i);
+      return match ? match.slice(1).filter(Boolean).map(Number) : [];
+    }
+    function getAccountPercentageType(acc) {
+      const values = getAccountIndValues(acc);
+      if (!values.length) return null;
+      const highest = Math.max(...values);
+      if (highest < 800) return null;
+      return (Math.floor(highest / 100) * 100) + '%';
+    }
+    function getFilteredAccounts() {
       const minPrice = parseFloat(document.getElementById('price-min').value) || 0;
       const maxPrice = parseFloat(document.getElementById('price-max').value) || Infinity;
       const sortOrder = document.getElementById('sort-order').value;
       const searchTerm = normalizeSearch(document.getElementById('quick-search').value || document.getElementById('search-ref').value);
-
       const checkedChamps = Array.from(document.querySelectorAll('#champs-checkboxes input:checked')).map(cb => cb.value.toLowerCase());
       const checkedFeatures = Array.from(document.querySelectorAll('#features-checkboxes input:checked')).map(cb => cb.value.toLowerCase());
-
       let filtered = accounts.filter(acc => {
-        // Se estiver vendida MAS já passou de 15 dias, esconde do catálogo principal (vai para o histórico)
         if (acc.vendida && isOlderThanTwoWeeks(acc.dataVendida)) return false;
-
         if (acc.priceTotal < minPrice || acc.priceTotal > maxPrice) return false;
         if (searchTerm && !normalizeSearch([acc.ref, acc.stats, ...(acc.details || []), ...(acc.types || [])].join(' ')).includes(searchTerm)) return false;
-
+        const accountTypes = Array.isArray(acc.types) ? acc.types.map(t => String(t).toLowerCase()) : [];
+        const percentageType = getAccountPercentageType(acc);
         if (!selectedTypes.includes('all')) {
-          const hasType = selectedTypes.some(t => acc.types.some(accType => accType.toLowerCase() === t.toLowerCase()));
-          if (!hasType) return false;
+          const chosen = selectedTypes.map(t => t.toLowerCase()).filter(t => t !== 'all');
+          const isPercent = t => /^(?:800|900|1[0-9]00)%$/.test(t);
+          const chosenPercent = chosen.filter(isPercent);
+          const choseTrap = chosen.includes('trap');
+          const hasPercent = chosenPercent.some(t => percentageType ? percentageType === t : accountTypes.includes(t));
+          if (choseTrap && chosenPercent.length) {
+            if (!accountTypes.includes('trap') || !hasPercent) return false;
+          } else {
+            const hasType = chosen.some(t => isPercent(t) ? (percentageType ? percentageType === t : accountTypes.includes(t)) : accountTypes.includes(t));
+            if (!hasType) return false;
+          }
         }
-
-        if (checkedChamps.length > 0) {
-          const hasChamp = checkedChamps.some(c => acc.types.some(accType => accType.toLowerCase().includes(c)));
-          if (!hasChamp) return false;
+        const secondary = [...checkedChamps, ...checkedFeatures];
+        if (secondary.length) {
+          const hasSecondary = secondary.some(value => value === 'full champ'
+            ? accountTypes.includes('full champ')
+            : accountTypes.some(t => t.includes(value)));
+          if (!hasSecondary) return false;
         }
-
-        if (checkedFeatures.length > 0) {
-          const hasFeature = checkedFeatures.some(f => acc.types.some(accType => accType.toLowerCase().includes(f)));
-          if (!hasFeature) return false;
-        }
-
         return true;
       });
-
-      if (sortOrder === 'asc') {
-        filtered.sort((a, b) => a.priceTotal - b.priceTotal);
-      } else {
-        filtered.sort((a, b) => b.priceTotal - a.priceTotal);
-      }
-
+      filtered.sort((a,b) => sortOrder === 'asc' ? a.priceTotal - b.priceTotal : b.priceTotal - a.priceTotal);
       return filtered;
     }
     function renderCardHTML(acc) {
