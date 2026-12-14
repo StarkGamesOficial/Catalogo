@@ -15099,7 +15099,6 @@ function syncCatalogSearch(value) {
       if (!values.length) return null;
       const highest = Math.max(...values);
       if (highest < 800) return null;
-      if (highest >= 1500) return '1500%+';
       return (Math.floor(highest / 100) * 100) + '%';
     }
 
@@ -15107,7 +15106,7 @@ function updatePercentageFilterVisibility() {
       const active = accounts.filter(acc => !acc.vendida || !isOlderThanTwoWeeks(acc.dataVendida));
       document.querySelectorAll('#type-tags-box .type-tag').forEach(tag => {
         const type = String(tag.dataset.type || '');
-        if (!/^(?:800|900|1[0-4]00)%$/.test(type) && type !== '1500%+') return;
+        if (!/^(?:800|900|1[0-9]00)%$/.test(type)) return;
         const hasAccounts = active.some(acc => {
           const parsed = getAccountPercentageType(acc);
           if (parsed) return parsed === type;
